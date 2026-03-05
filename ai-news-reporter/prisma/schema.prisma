@@ -1,0 +1,41 @@
+// Prisma schema for AI News Reporter
+// Phase 1: Article model; Phase 3: status enum, ArticleVersions
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ArticleStatus {
+  Draft
+  Edited
+  UnderReview
+  Approved
+  Published
+}
+
+model Article {
+  id            String        @id @default(cuid())
+  headline      String
+  subHeadline   String
+  byline        String
+  content       String        // full body text
+  status        ArticleStatus @default(Draft)
+  aiTokenUsage  Int?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  versions      ArticleVersion[]
+}
+
+model ArticleVersion {
+  id              String   @id @default(cuid())
+  articleId       String
+  article         Article  @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  contentSnapshot String   // full content at time of edit
+  editedBy        String?  // optional until Phase 6 auth
+  editedAt        DateTime @default(now())
+}

@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Build / production
+build/
+dist/
+
+# Environment (keep .env.example if you add one)
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.DS_Store
+*.pem
+
+# Logs and debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Vercel
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+
+# Optional: Prisma (uncomment if you generate client in a custom path)
+# prisma/migrations/**/migration_lock.toml
